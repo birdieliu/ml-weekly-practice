@@ -1,0 +1,19 @@
+{
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.1",
+  "matplotlib": "3.11.2",
+  "random_state": 42,
+  "row107_score": -0.751853477355782,
+  "row107_manual_probability": 0.3204175715832708,
+  "row107_library_probability": 0.3204175715832708,
+  "scaler_mean": [
+    12.63394366197183,
+    550.7887323943662
+  ],
+  "scaler_scale": [
+    0.6971743348431977,
+    132.53592821347448
+  ],
+  "test_evaluated": false
+}
