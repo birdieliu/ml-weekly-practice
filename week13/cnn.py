@@ -137,7 +137,7 @@ def train():
     save("test.csv", "correct total accuracy", [[correct,len(ids),correct/len(ids)]])
     bad = torch.where((truth == 1) & (pred == 0))[0][0]
     good = torch.where((truth == 1) & (pred == 1))[0][0]
-    pair = [good,bad]
+    pair = [good.item(), bad.item()]
     picture("error.png", data.tensors[0][pair],
             [f"#{ids[i]}   true 5 / predicted {DIGITS[pred[i]]}" for i in pair])
     print(correct, len(ids), "error id", ids[bad].item())
