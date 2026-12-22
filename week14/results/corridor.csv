@@ -1,0 +1,9 @@
+episode,state,action,next,reward,old,target,new
+1,1,right,2,0,0.0,0.0,0.0
+1,2,right,3,0,0.0,0.0,0.0
+1,3,right,4,0,0.0,0.0,0.0
+1,4,right,5,8,0.0,8,4.0
+2,1,right,2,0,0.0,0.0,0.0
+2,2,right,3,0,0.0,0.0,0.0
+2,3,right,4,0,0.0,3.6,1.8
+2,4,right,5,8,4.0,8,6.0

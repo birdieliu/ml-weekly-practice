@@ -1,0 +1,2 @@
+episode,step,state,action,next,reward,old,target,new
+67,6,10,down,14,0.0,0.0,0.45,0.225
