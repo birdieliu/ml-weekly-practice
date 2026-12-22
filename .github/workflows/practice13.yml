@@ -1,0 +1,31 @@
+name: Run weekly experiments
+on:
+  push:
+    branches: [practice-run-13-14]
+    paths: ['week13/*.py', 'week14/*.py', '.github/workflows/practice13.yml']
+permissions:
+  contents: write
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy==1.26.4 matplotlib==3.9.2 gymnasium==1.0.0
+          python -c "from torchvision.datasets import MNIST; MNIST('data', download=True)"
+      - if: hashFiles('week13/cnn.py', 'week14/lake.py') != ''
+        run: |
+          set -e
+          for f in week13/cnn.py week14/lake.py; do
+            if [ -f "$f" ]; then python "$f"; fi
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- week*/results/* 2>/dev/null || true
+          git diff --cached --quiet || git commit -m 'Record experiment results'
+          git push origin HEAD:practice-run-13-14
